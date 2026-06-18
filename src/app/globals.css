@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-inter: 'Inter', system-ui, sans-serif;
+    --font-sora: 'Sora', system-ui, sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-inter); }
+  h1, h2, h3, h4 { font-family: var(--font-sora); }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 active:bg-orange-800 text-white font-semibold rounded-xl px-6 py-4 text-base transition-all duration-150 shadow-md hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-orange-300 min-h-[52px];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 active:bg-slate-100 text-slate-900 font-semibold rounded-xl px-6 py-4 text-base border-2 border-slate-200 hover:border-slate-300 transition-all duration-150 shadow-sm focus:outline-none focus:ring-4 focus:ring-slate-200 min-h-[52px];
+  }
+  .btn-emergency {
+    @apply inline-flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 active:bg-red-800 text-white font-bold rounded-xl px-5 py-3 text-sm transition-all duration-150 shadow-lg focus:outline-none focus:ring-4 focus:ring-red-300 min-h-[48px];
+  }
+  .section-label {
+    @apply text-orange-600 font-semibold text-sm tracking-widest uppercase block;
+  }
+  .section-heading {
+    @apply font-bold text-slate-900 leading-tight;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}
+
+/* Before/After slider */
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: white;
+  cursor: ew-resize;
+  z-index: 10;
+}
+.ba-handle-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
